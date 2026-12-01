@@ -78,10 +78,15 @@ pub fn start(lib: Arc<Library>, first_port: u16) -> Result<u16, String> {
 
 /// web/vendor — сюда можно положить pdf.min.js и pdf.worker.min.js для чтения без интернета.
 fn find_vendor_dir() -> PathBuf {
-    let mut candidates = vec![PathBuf::from("web/vendor")];
+    // exe может лежать и в папке проекта, и прямо в папке с книгами (build_exe.bat кладёт его туда).
+    let mut candidates = vec![
+        PathBuf::from("web/vendor"),
+        PathBuf::from("QYZYLJAR_LIBRARY/web/vendor"),
+    ];
     if let Ok(exe) = std::env::current_exe() {
         for a in exe.ancestors().skip(1).take(5) {
             candidates.push(a.join("web").join("vendor"));
+            candidates.push(a.join("QYZYLJAR_LIBRARY").join("web").join("vendor"));
         }
     }
     candidates

@@ -1,0 +1,25 @@
+# Сборка exe в облаке GitHub — если не хочется ставить Rust на свой компьютер.
+# Загрузите папку QYZYLJAR_LIBRARY в репозиторий; готовый exe появится во вкладке Actions → Artifacts.
+name: Windows exe
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release
+      - name: Rename
+        shell: pwsh
+        run: Copy-Item target/release/qyzyljar-library.exe "QYZYLJAR Library.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QYZYLJAR-Library-exe
+          path: QYZYLJAR Library.exe
