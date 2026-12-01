@@ -1,0 +1,10 @@
+<header class="rbar">
+  <a class="rbtn" href="/b/{{id}}" aria-label="К описанию книги">←</a>
+  <span class="rtitle">{{title}}</span>
+  <span class="rpage num" id="pg" aria-live="polite"></span>
+  <button type="button" class="rbtn" id="zout" aria-label="Уменьшить">−</button>
+  <button type="button" class="rbtn" id="zin" aria-label="Увеличить">+</button>
+</header>
+<main id="pages" class="pages" data-pdf="/pdf/{{id}}.pdf" data-id="{{id}}" aria-busy="true"></main>
+<p id="status" class="status" role="status">Открываем книгу…</p>
+<noscript><p class="status">Для чтения в браузере нужен JavaScript. <a href="/pdf/{{id}}.pdf">Открыть PDF напрямую</a></p></noscript>
