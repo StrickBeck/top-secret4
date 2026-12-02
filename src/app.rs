@@ -231,7 +231,7 @@ impl App {
                         pos2(r.left(), r.bottom() - 0.5),
                         pos2(r.right(), r.bottom() - 0.5),
                     ],
-                    Stroke::new(1.0, theme::RULE),
+                    Stroke::new(1.0_f32, theme::RULE),
                 );
             });
     }
@@ -256,7 +256,7 @@ impl App {
                 let r = ui.clip_rect();
                 ui.painter().line_segment(
                     [pos2(r.left(), r.top() + 0.5), pos2(r.right(), r.top() + 0.5)],
-                    Stroke::new(1.0, theme::RULE),
+                    Stroke::new(1.0_f32, theme::RULE),
                 );
                 ui.horizontal_centered(|ui| {
                     let (dot, _) = ui.allocate_exact_size(vec2(8.0, 8.0), Sense::hover());
@@ -348,7 +348,7 @@ impl App {
                         pos2(r.right() - 0.5, r.top()),
                         pos2(r.right() - 0.5, r.bottom()),
                     ],
-                    Stroke::new(1.0, theme::RULE),
+                    Stroke::new(1.0_f32, theme::RULE),
                 );
             });
 
@@ -375,7 +375,7 @@ impl App {
             .frame(
                 Frame::none()
                     .fill(theme::PAPER_HI)
-                    .stroke(Stroke::new(1.0, theme::RULE))
+                    .stroke(Stroke::new(1.0_f32, theme::RULE))
                     .inner_margin(Margin::same(20.0)),
             )
             .show(ctx, |ui| {
@@ -428,7 +428,7 @@ impl App {
                     // ── QR ──
                     Frame::none()
                         .fill(theme::PAPER)
-                        .stroke(Stroke::new(1.0, theme::RULE))
+                        .stroke(Stroke::new(1.0_f32, theme::RULE))
                         .rounding(Rounding::same(theme::RADIUS))
                         .inner_margin(Margin::same(14.0))
                         .show(ui, |ui| {
@@ -616,7 +616,7 @@ impl App {
             rect,
             Rounding::same(theme::RADIUS),
             theme::PAPER_HI,
-            Stroke::new(if selected { 2.0 } else { 1.0 }, border),
+            Stroke::new(if selected { 2.0 } else { 1.0_f32 }, border),
         );
 
         let cover = Rect::from_min_size(
@@ -672,7 +672,7 @@ impl App {
         p.rect_stroke(
             badge,
             Rounding::same(theme::RADIUS),
-            Stroke::new(1.0, badge_border),
+            Stroke::new(1.0_f32, badge_border),
         );
         p.galley(
             pos2(badge.left() + 6.0, badge.center().y - galley.size().y / 2.0),
@@ -738,7 +738,7 @@ impl App {
                 }
             }
         }
-        p.rect_stroke(rect, 0.0, Stroke::new(1.0, theme::RULE));
+        p.rect_stroke(rect, 0.0, Stroke::new(1.0_f32, theme::RULE));
     }
 
     fn address_window(&mut self, ctx: &egui::Context) {
@@ -989,7 +989,7 @@ fn ghost_button(ui: &mut Ui, text: &str) -> egui::Response {
     ui.add(
         egui::Button::new(RichText::new(text).font(theme::medium(12.5)))
             .fill(theme::PAPER_HI)
-            .stroke(Stroke::new(1.0, theme::MARK))
+            .stroke(Stroke::new(1.0_f32, theme::MARK))
             .rounding(Rounding::same(theme::RADIUS))
             .min_size(vec2(0.0, 28.0)),
     )

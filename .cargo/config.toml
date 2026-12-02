@@ -1,0 +1,4 @@
+# Статическая сборка C-рантайма: exe запускается на любом Windows без Visual C++ Redistributable.
+# Действует и для build_exe.bat / run.bat, и для сборки на GitHub.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

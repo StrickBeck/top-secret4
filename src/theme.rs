@@ -102,45 +102,45 @@ fn visuals() -> egui::Visuals {
     v.extreme_bg_color = PAPER_HI;
     v.faint_bg_color = PAPER_2;
     v.code_bg_color = PAPER_2;
-    v.window_stroke = Stroke::new(1.0, RULE);
+    v.window_stroke = Stroke::new(1.0_f32, RULE);
     v.window_rounding = r;
     v.menu_rounding = r;
     v.window_shadow = egui::epaint::Shadow::NONE;
     v.popup_shadow = egui::epaint::Shadow::NONE;
     v.hyperlink_color = FOCUS;
     v.selection.bg_fill = Color32::from_rgba_unmultiplied(233, 114, 25, 70);
-    v.selection.stroke = Stroke::new(1.0, FOCUS);
+    v.selection.stroke = Stroke::new(1.0_f32, FOCUS);
 
     v.widgets.noninteractive.bg_fill = PAPER;
     v.widgets.noninteractive.weak_bg_fill = PAPER;
-    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, RULE);
-    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, INK_2);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, RULE);
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, INK_2);
     v.widgets.noninteractive.rounding = r;
 
     v.widgets.inactive.bg_fill = PAPER_2;
     v.widgets.inactive.weak_bg_fill = PAPER_HI;
-    v.widgets.inactive.bg_stroke = Stroke::new(1.0, MARK);
-    v.widgets.inactive.fg_stroke = Stroke::new(1.0, INK);
+    v.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, MARK);
+    v.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, INK);
     v.widgets.inactive.rounding = r;
 
     v.widgets.hovered.bg_fill = PAPER_2;
     v.widgets.hovered.weak_bg_fill = PAPER_2;
-    v.widgets.hovered.bg_stroke = Stroke::new(1.0, INK);
-    v.widgets.hovered.fg_stroke = Stroke::new(1.0, INK);
+    v.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, INK);
+    v.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, INK);
     v.widgets.hovered.rounding = r;
     v.widgets.hovered.expansion = 0.0;
 
     v.widgets.active.bg_fill = PAPER_3;
     v.widgets.active.weak_bg_fill = PAPER_3;
-    v.widgets.active.bg_stroke = Stroke::new(1.0, INK);
-    v.widgets.active.fg_stroke = Stroke::new(1.0, INK);
+    v.widgets.active.bg_stroke = Stroke::new(1.0_f32, INK);
+    v.widgets.active.fg_stroke = Stroke::new(1.0_f32, INK);
     v.widgets.active.rounding = r;
     v.widgets.active.expansion = 0.0;
 
     v.widgets.open.bg_fill = PAPER_3;
     v.widgets.open.weak_bg_fill = PAPER_3;
-    v.widgets.open.bg_stroke = Stroke::new(1.0, INK);
-    v.widgets.open.fg_stroke = Stroke::new(1.0, INK);
+    v.widgets.open.bg_stroke = Stroke::new(1.0_f32, INK);
+    v.widgets.open.fg_stroke = Stroke::new(1.0_f32, INK);
     v.widgets.open.rounding = r;
     v
 }
@@ -163,7 +163,7 @@ pub fn paint_dot_grid(painter: &Painter, rect: Rect) {
 pub fn paint_crop_marks(painter: &Painter, r: Rect, color: Color32) {
     let gap = 4.0;
     let len = 8.0;
-    let s = Stroke::new(1.0, color);
+    let s = Stroke::new(1.0_f32, color);
     let o = r.expand(gap);
     for (cx, dx) in [(o.left(), 1.0), (o.right(), -1.0)] {
         for (cy, dy) in [(o.top(), 1.0), (o.bottom(), -1.0)] {
